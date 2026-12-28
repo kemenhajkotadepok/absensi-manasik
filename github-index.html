@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Absensi Manasik Haji Kota Depok 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --emas:#c9a227; --emas-muda:#e6c869; --emas-pucat:#f6ecc9; --emas-tua:#7d610c; --hitam:#141414;
+    --tinta:#2b2b2b; --redup:#6b6558; --garis:rgba(201,162,39,.4); --salah:#a4241c;
+    --bayang:0 10px 40px rgba(156,122,18,.12),0 2px 8px rgba(20,20,20,.05); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  [hidden] { display:none !important; }
+  body { min-height:100vh; color:var(--tinta); font:500 16px/1.45 'Plus Jakarta Sans',system-ui,sans-serif;
+    background:#fdfaf2; -webkit-font-smoothing:antialiased; }
+  body::before { content:""; position:fixed; inset:0; z-index:-1; background:
+    radial-gradient(circle at 100% 0,rgba(230,200,105,.55),transparent 340px),
+    radial-gradient(circle at 0 100%,rgba(246,236,201,.95),transparent 360px),
+    linear-gradient(160deg,#fff,#fdfaf2 55%,#f8f1dd); }
+  .wrap { max-width:620px; margin:0 auto; padding:16px 12px 48px; }
+  .kartu { background:rgba(255,255,255,.84); border:1px solid #fff; border-radius:20px; box-shadow:var(--bayang); }
+  header { display:flex; align-items:center; gap:12px; padding:14px 16px; margin-bottom:16px; }
+  .logo { width:52px; height:52px; flex:none; padding:6px; border-radius:16px; background:#fff;
+    border:1px solid var(--garis); box-shadow:0 6px 18px rgba(156,122,18,.18); }
+  .logo img { width:100%; height:100%; object-fit:contain; display:block; }
+  header > div:nth-child(2) { flex:1; min-width:0; }
+  h1 { font-size:17px; font-weight:800; line-height:1.25; color:var(--hitam); letter-spacing:-.02em; }
+  header p { font-size:13px; color:var(--redup); margin-top:2px; }
+  .alat { display:flex; gap:8px; }
+  .alat button { width:44px; min-height:44px; margin:0; padding:0; display:grid; place-items:center;
+    background:#fff; color:var(--emas-tua); border:1px solid var(--garis); border-radius:12px; }
+  svg { width:20px; height:20px; }
+  .angka { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+  .angka > div { padding:13px 16px; }
+  .angka span { display:block; font-size:12px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:var(--redup); }
+  .angka b { font-size:25px; font-weight:800; line-height:1.3; color:var(--hitam); font-variant-numeric:tabular-nums; }
+  .angka .utama { background:linear-gradient(135deg,#7d610c,#a8841a); }
+  .angka .utama span, .angka .utama b { color:#fff; }
+  form { padding:16px; }
+  label { display:block; font-weight:700; font-size:15px; margin:16px 0 6px; color:var(--hitam); }
+  form > label:first-child { margin-top:0; }
+  .isian { position:relative; }
+  .isian svg { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--emas-tua); pointer-events:none; }
+  input, select { width:100%; height:52px; border-radius:13px; border:1px solid var(--garis); background:#fff;
+    color:var(--hitam); font:500 17px 'Plus Jakarta Sans',system-ui,sans-serif; padding:0 14px; outline:none; appearance:none; -webkit-appearance:none; }
+  .isian input, .isian select { padding-left:44px; }
+  select { padding-right:36px; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237d610c' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center; }
+  input:focus, select:focus { border-color:var(--emas-tua); box-shadow:0 0 0 4px rgba(201,162,39,.25); }
+  #porsi { font-size:23px; font-weight:700; letter-spacing:1.5px; font-variant-numeric:tabular-nums; }
+  button { width:100%; min-height:52px; margin-top:14px; border:1px solid var(--hitam); border-radius:13px;
+    background:var(--hitam); color:#fff; font:700 16px 'Plus Jakarta Sans',system-ui,sans-serif; cursor:pointer; }
+  button.kedua { background:#fff; color:var(--emas-tua); border-color:var(--garis); }
+  #simpan { background:linear-gradient(135deg,#8f6f10,#6f560a); border-color:transparent; }
+  button:disabled, #simpan:disabled { background:#e7e2d4; border-color:#e7e2d4; color:#5f594b; cursor:default; }
+  button:focus-visible { outline:3px solid var(--emas); outline-offset:2px; }
+  .kotak { border-radius:14px; padding:12px 14px; margin-top:14px; overflow-wrap:anywhere; background:#f7f4ea; }
+  .kotak b { display:block; font-size:19px; font-weight:800; }
+  .ok { background:#e2f3e6; color:#185c2e; } .tamu { background:var(--emas-pucat); color:#5f4908; }
+  .salah { background:#fdecea; color:var(--salah); }
+  #sukses, #pesan { margin:0 0 16px; box-shadow:var(--bayang); }
+  video, #pratinjau { display:block; width:100%; max-height:52vh; object-fit:contain; background:var(--hitam);
+    border-radius:14px; margin-top:14px; }
+  .dua { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  @media (min-width:560px) { .angka { grid-template-columns:repeat(4,1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="kartu">
+    <div class="logo" id="logo"><img src="https://haji.go.id/uploads/general/6371371b-ae13-4679-b2d0-e27ce6690c11-1764733247359.png" alt="" referrerpolicy="no-referrer" onerror="document.getElementById('logo').hidden=true"></div>
+    <div>
+      <h1>Absensi Manasik Haji Kota Depok 2027</h1>
+      <p id="lokasi">Tingkat Kecamatan</p>
+      <p id="kegiatan"></p>
+    </div>
+    <div class="alat" id="alat" hidden>
+      <button type="button" id="segar" aria-label="Perbarui jumlah hadir" title="Perbarui jumlah hadir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></svg></button>
+      <button type="button" id="keluar" aria-label="Keluar" title="Keluar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+  <form id="layarMasuk" class="kartu" hidden>
+    <label for="kec">Kecamatan</label>
+    <div class="isian"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+      <select id="kec" required><option value="">Pilih kecamatan</option></select></div>
+    <label for="pin">PIN petugas</label>
+    <div class="isian"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <input id="pin" type="password" inputmode="numeric" autocomplete="off" required></div>
+    <button id="tblMasuk">Masuk</button>
+  </form>
+
+  <section id="layarAbsen" hidden>
+    <div class="angka">
+      <div class="kartu utama"><span>Hadir hari ini</span><b id="nHadir"></b></div>
+      <div class="kartu"><span>Belum hadir</span><b id="nBelum"></b></div>
+      <div class="kartu"><span>Terdaftar</span><b id="nTerdaftar"></b></div>
+      <div class="kartu"><span>Tamu</span><b id="nTamu"></b></div>
+    </div>
+    <div id="sukses" class="kotak ok" role="status" hidden></div>
+    <form id="formAbsen" class="kartu">
+      <label for="porsi">Nomor porsi (10 angka)</label>
+      <div class="isian"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="porsi" inputmode="numeric" maxlength="10" autocomplete="off"></div>
+      <div id="hasil" class="kotak" role="status" hidden></div>
+      <div id="manual" hidden>
+        <label for="nama">Nama jemaah</label>
+        <input id="nama" maxlength="80" autocomplete="off">
+        <label for="asal">Asal jemaah</label>
+        <select id="asal"><option value="">Pilih asal</option></select>
+        <div id="wadahKota" hidden>
+          <label for="kota">Kota/kabupaten asal</label>
+          <input id="kota" maxlength="80" autocomplete="off">
+        </div>
+      </div>
+      <div id="bagianFoto" hidden>
+        <video id="video" autoplay playsinline muted hidden></video>
+        <img id="pratinjau" alt="Foto jemaah" hidden>
+        <input id="berkas" type="file" accept="image/*" capture="environment" hidden>
+        <button type="button" id="buka">Ambil Foto</button>
+        <div id="aksiKamera" class="dua" hidden>
+          <button type="button" class="kedua" id="balik">Ganti Kamera</button>
+          <button type="button" id="jepret">Jepret</button>
+        </div>
+        <button id="simpan" hidden>Simpan Kehadiran</button>
+      </div>
+    </form>
+  </section>
+  <div id="pesan" class="kotak salah" role="alert" hidden></div>
+  </main>
+</div>
+
+<script>
+  // Link Web app Apps Script (berakhiran /exec). Ganti di sini bila link-nya berubah.
+  var API_URL = 'https://script.google.com/macros/s/AKfycbzyFXOEbHlA6yb_T5CUD6lHDSrUue3XL_IMRsYQfHEaOR_9b1ckzDh2955VRje6egBDiw/exec';
+  var KECAMATAN = ['Beji', 'Bojongsari', 'Cilodong', 'Cimanggis', 'Cinere', 'Cipayung',
+    'Limo', 'Pancoran Mas', 'Sawangan', 'Sukmajaya', 'Tapos'];
+  var LUAR_KOTA = 'Luar Kota Depok';
+  var $ = function (id) { return document.getElementById(id); };
+  var token = '', jemaah = null, foto = '', idKirim = '', aliran = null, arah = 'environment', urutan = 0, sibuk = false;
+
+  // Penyimpanan bisa diblokir browser; aplikasi tetap jalan, hanya perlu login ulang.
+  var simpanan = {
+    baca: function () { try { return localStorage.getItem('manasik') || ''; } catch (e) { return ''; } },
+    tulis: function (v) { try { localStorage.setItem('manasik', v); } catch (e) {} }
+  };
+
+  function tampil(id, ya) { $(id).hidden = !ya; }
+  function pesan(teks) { $('pesan').textContent = teks || ''; tampil('pesan', !!teks); }
+
+  /* Bila server ramai atau sinyal putus, dicoba lagi otomatis dengan jeda acak supaya
+     HP para petugas tidak mengirim ulang serentak. ID kiriman tetap sama, jadi tidak ganda. */
+  var JEDA = [1500, 3000, 6000];
+  function panggil(fungsi, argumen, selesai, saatUlang) {
+    var ke = 0;
+    function terima(r) {
+      var ulang = !r.ok && ['JARINGAN', 'SIBUK', 'SISTEM'].indexOf(r.kode) >= 0;
+      if (!ulang || ke >= JEDA.length) return selesai(r);
+      var jeda = JEDA[ke++] * (0.5 + Math.random());
+      if (saatUlang) saatUlang(ke);
+      setTimeout(kirim, jeda);
+    }
+    function kirim() {
+      var batal = new AbortController();
+      var batas = setTimeout(function () { batal.abort(); }, 60000);
+      // Tanpa header Content-Type JSON dan tanpa cookie: akun Google di HP tidak berpengaruh.
+      fetch(API_URL, {
+        method: 'POST', credentials: 'omit', signal: batal.signal,
+        body: JSON.stringify({ fungsi: fungsi, argumen: argumen })
+      }).then(function (r) { return r.json(); }).then(function (r) {
+        clearTimeout(batas);
+        return r;
+      }, function () {
+        clearTimeout(batas);
+        return { ok: false, kode: 'JARINGAN', pesan: 'Belum terhubung ke server. Periksa sinyal, lalu coba lagi. Isian dan foto masih ada di layar ini.' };
+      }).then(terima);
+    }
+    kirim();
+  }
+
+  function gagal(r) {
+    pesan(r.pesan);
+    if (r.kode === 'SESI') { token = ''; simpanan.tulis(''); layarMasuk(); }
+  }
+
+  function layarMasuk() {
+    tutupKamera(); aturFoto();
+    $('lokasi').textContent = 'Tingkat Kecamatan';
+    $('kegiatan').textContent = '';
+    tampil('alat', false); tampil('layarAbsen', false); tampil('layarMasuk', true);
+  }
+
+  function pilihan(el, daftar) {
+    daftar.forEach(function (n) { el.add(new Option(n, n)); });
+  }
+
+  function tampilStatus(r) {
+    $('lokasi').textContent = 'Kecamatan ' + r.kecamatan;
+    $('kegiatan').textContent = r.kegiatan || 'Tidak ada jadwal hari ini';
+    tampilAngka(r.angka);
+    tampil('alat', true);
+    tampil('layarMasuk', false);
+    tampil('layarAbsen', true);
+    tampil('formAbsen', !!r.kegiatan);
+    if (!r.kegiatan) pesan('Tidak ada jadwal manasik hari ini. Minta panitia mengisi sheet Jadwal, lalu muat ulang halaman.');
+  }
+  function tampilAngka(a) {
+    $('nHadir').textContent = a.hadir;
+    $('nBelum').textContent = a.belum;
+    $('nTerdaftar').textContent = a.terdaftar;
+    $('nTamu').textContent = a.tamu;
+  }
+  $('segar').onclick = function () {
+    $('segar').disabled = true;
+    pesan('');
+    panggil('ambilStatus', [token], function (r) {
+      $('segar').disabled = false;
+      if (r.ok) tampilStatus(r); else gagal(r);
+    });
+  };
+
+  /* Login */
+  $('layarMasuk').onsubmit = function (e) {
+    e.preventDefault();
+    pesan('');
+    $('tblMasuk').disabled = true;
+    $('tblMasuk').textContent = 'Memeriksa...';
+    panggil('masuk', [$('kec').value, $('pin').value], function (r) {
+      $('tblMasuk').disabled = false;
+      $('tblMasuk').textContent = 'Masuk';
+      if (!r.ok) return gagal(r);
+      token = r.token;
+      simpanan.tulis(token);
+      $('pin').value = '';
+      tampilStatus(r);
+    });
+  };
+  $('keluar').onclick = function () {
+    token = ''; simpanan.tulis(''); kosongkan(); pesan('');
+    tampil('sukses', false); layarMasuk();
+  };
+
+  /* Nomor porsi */
+  function kosongkan() {
+    urutan++;
+    jemaah = null; foto = ''; idKirim = '';
+    tutupKamera();
+    ['porsi', 'nama', 'asal', 'kota', 'berkas'].forEach(function (i) { $(i).value = ''; });
+    ['hasil', 'manual', 'wadahKota', 'bagianFoto'].forEach(function (i) { tampil(i, false); });
+    aturFoto();
+  }
+
+  function hasil(kelas, judul, ket) {
+    var el = $('hasil');
+    el.className = 'kotak ' + kelas;
+    el.textContent = '';
+    var b = document.createElement('b');
+    b.textContent = judul;
+    el.append(b, ket || '');
+    el.hidden = false;
+  }
+
+  $('porsi').oninput = function () {
+    var v = this.value.replace(/\D/g, '');
+    kosongkan();
+    this.value = v;
+    pesan('');
+    if (v) tampil('sukses', false);
+    if (v.length === 10) cari(v);
+  };
+
+  function cari(v) {
+    var nomor = ++urutan;
+    hasil('', 'Mencari...', '');
+    panggil('cariJemaah', [token, v], function (r) {
+      if (nomor !== urutan) return; // nomor sudah diganti petugas
+      if (!r.ok) {
+        tampil('hasil', false);
+        gagal(r);
+        if (r.kode === 'JARINGAN' || r.kode === 'SISTEM') tombolUlang(v);
+        return;
+      }
+      jemaah = r;
+      idKirim = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
+      if (r.ditemukan) {
+        var sendiri = r.status === 'Kecamatan sendiri';
+        hasil(sendiri ? 'ok' : 'tamu', r.nama, [
+          sendiri ? '' : r.status,
+          r.kelurahan && 'Kelurahan ' + r.kelurahan,
+          sendiri || r.status === 'Kecamatan lain' ? 'Kecamatan ' + r.asal : r.asal,
+          r.kategori && 'Kategori ' + r.kategori
+        ].filter(Boolean).join(' · '));
+        $('porsi').blur();
+      } else {
+        hasil('tamu', 'Tidak ada di daftar', 'Periksa lagi nomornya. Jika benar, isi data jemaah secara manual.');
+        tampil('manual', true);
+      }
+      tampil('bagianFoto', true);
+    });
+  }
+  function tombolUlang(v) {
+    hasil('tamu', 'Nama belum dimuat', '');
+    var t = document.createElement('button');
+    t.type = 'button'; t.className = 'kedua'; t.textContent = 'Cari Lagi';
+    t.onclick = function () { pesan(''); cari(v); };
+    $('hasil').append(t);
+  }
+  $('asal').onchange = function () { tampil('wadahKota', this.value === LUAR_KOTA); };
+
+  /* Kamera: tampilan langsung; bila ditolak browser, buka aplikasi kamera HP. */
+  function tutupKamera() {
+    if (aliran) aliran.getTracks().forEach(function (t) { t.stop(); });
+    aliran = null;
+    $('video').srcObject = null;
+  }
+  function aturFoto() {
+    tampil('video', !!aliran);
+    tampil('aksiKamera', !!aliran);
+    tampil('buka', !aliran);
+    tampil('pratinjau', !!foto && !aliran);
+    tampil('simpan', !!foto && !aliran);
+    $('buka').textContent = foto ? 'Ulangi Foto' : 'Ambil Foto';
+    $('buka').className = foto ? 'kedua' : '';
+    if (foto) $('pratinjau').src = 'data:image/jpeg;base64,' + foto;
+    else $('pratinjau').removeAttribute('src');
+  }
+  var pakaiKameraHP = !kameraHalamanBoleh();
+  function kameraHalamanBoleh() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return false;
+    // Bingkai halaman Google bisa melarang kamera; jika ketahuan sejak awal, tidak perlu dicoba.
+    var aturan = document.permissionsPolicy || document.featurePolicy;
+    try { return !aturan || aturan.allowsFeature('camera'); } catch (e) { return true; }
+  }
+  function bukaKamera() {
+    var ini = urutan;
+    pesan('');
+    tutupKamera();
+    if (pakaiKameraHP) return $('berkas').click();
+    $('buka').disabled = true;
+    navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: arah, width: { ideal: 1280 }, height: { ideal: 960 } } })
+      .then(function (s) {
+        $('buka').disabled = false;
+        aliran = s;
+        if (ini !== urutan) { tutupKamera(); return; }
+        $('video').srcObject = s;
+        aturFoto();
+        $('aksiKamera').scrollIntoView({ block: 'end' });
+      })
+      .catch(function () {
+        $('buka').disabled = false;
+        aturFoto();
+        pakaiKameraHP = true;
+        if (ini !== urutan) return;
+        // Browser hanya mengizinkan ini sesaat setelah tombol ditekan.
+        if (navigator.userActivation && navigator.userActivation.isActive) $('berkas').click();
+        else pesan('Tekan Ambil Foto sekali lagi. Kamera HP akan terbuka.');
+      });
+  }
+  $('buka').onclick = bukaKamera;
+  $('balik').onclick = function () { arah = arah === 'user' ? 'environment' : 'user'; bukaKamera(); };
+
+  function perkecil(sumber, w, h) {
+    var skala = Math.min(1, 1024 / Math.max(w, h));
+    var c = document.createElement('canvas');
+    c.width = Math.round(w * skala);
+    c.height = Math.round(h * skala);
+    c.getContext('2d').drawImage(sumber, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.75).split(',')[1];
+  }
+  $('jepret').onclick = function () {
+    var v = $('video');
+    if (!v.videoWidth) return pesan('Kamera belum siap. Tunggu sebentar, lalu tekan Jepret lagi.');
+    pesan('');
+    foto = perkecil(v, v.videoWidth, v.videoHeight);
+    tutupKamera();
+    aturFoto();
+  };
+  $('berkas').onchange = function () {
+    var f = this.files[0];
+    if (!f) return;
+    var ini = urutan, url = URL.createObjectURL(f), img = new Image();
+    img.onload = function () {
+      if (ini === urutan) { foto = perkecil(img, img.naturalWidth, img.naturalHeight); pesan(''); aturFoto(); }
+      URL.revokeObjectURL(url);
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); pesan('Foto tidak bisa dibaca. Ulangi foto.'); };
+    img.src = url;
+    this.value = '';
+  };
+
+  /* Simpan */
+  $('formAbsen').onsubmit = function (e) {
+    e.preventDefault();
+    if (sibuk || !jemaah || !foto) return;
+    if (!jemaah.ditemukan) {
+      if ($('nama').value.trim().length < 2) { pesan('Isi nama jemaah.'); return $('nama').focus(); }
+      if (!$('asal').value) { pesan('Pilih asal jemaah.'); return $('asal').focus(); }
+      if ($('asal').value === LUAR_KOTA && $('kota').value.trim().length < 2) { pesan('Isi kota/kabupaten asal jemaah.'); return $('kota').focus(); }
+    }
+    pesan('');
+    kunci(true);
+    panggil('simpanAbsen', [token, { porsi: $('porsi').value, foto: foto, id: idKirim,
+      nama: $('nama').value, asal: $('asal').value, kota: $('kota').value }], function (r) {
+      kunci(false);
+      if (!r.ok) return gagal(r);
+      kosongkan();
+      var el = $('sukses'), b = document.createElement('b');
+      b.textContent = r.nama;
+      el.textContent = '';
+      el.append(b, 'Kehadiran tersimpan pukul ' + r.jam + ' WIB.');
+      el.hidden = false;
+      tampilAngka(r.angka);
+      window.scrollTo(0, 0);
+      $('porsi').focus();
+    }, function (n) { $('simpan').textContent = 'Server ramai, mencoba lagi (' + n + ')...'; });
+  };
+  function kunci(ya) {
+    sibuk = ya;
+    ['porsi', 'nama', 'asal', 'kota', 'buka', 'simpan', 'segar', 'keluar'].forEach(function (i) { $(i).disabled = ya; });
+    $('simpan').textContent = ya ? 'Menyimpan...' : 'Simpan Kehadiran';
+  }
+
+  pilihan($('kec'), KECAMATAN);
+  pilihan($('asal'), KECAMATAN.concat(LUAR_KOTA));
+  token = simpanan.baca();
+  if (!token) tampil('layarMasuk', true);
+  else {
+    pesan('Memuat...');
+    panggil('ambilStatus', [token], function (r) {
+      pesan('');
+      if (r.ok) return tampilStatus(r);
+      layarMasuk();
+      gagal(r);
+    });
+  }
+</script>
+</body>
+</html>
